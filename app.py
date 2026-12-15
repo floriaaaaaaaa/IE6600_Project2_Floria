@@ -246,78 +246,79 @@ try:
     )
 
     st.divider()
-    
+
     # =====================================
     # Weather Analysis Tabs
     # =====================================
 
     # Custom styling for tabs
     st.markdown("""
-    <style>
+<style>
 
-    /* Tab container */
-    [data-testid="stTabs"] [data-baseweb="tab-list"] {
-        display: flex !important;
-        justify-content: center !important;
-        gap: 14px !important;
-        width: 100% !important;
-        border-bottom: none !important;
-        padding: 8px 0 !important;
-    }
+/* Tab container */
+[data-testid="stTabs"] [role="tablist"] {
+    display: flex !important;
+    justify-content: center !important;
+    gap: 14px !important;
+    width: 100% !important;
+    border-bottom: none !important;
+    padding: 8px 0 !important;
+}
 
-    /* Individual tabs */
-    [data-testid="stTabs"] button[role="tab"] {
+/* Individual tabs */
+[data-testid="stTabs"] [data-testid="stTab"] {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    height: 65px !important;
+    padding: 12px 18px !important;
+    border: 1.5px solid #D9E0E8 !important;
+    border-radius: 12px !important;
+    background-color: #FFFFFF !important;
+    color: #374151 !important;
+    font-size: 19px !important;
+    font-weight: 600 !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center !important;
+    transition: all 0.2s ease !important;
+}
 
-        flex: 1 1 0 !important;
-        min-width: 0 !important;
-        height: 65px !important;
-        padding: 12px 18px !important;
-        border: 1.5px solid #D9E0E8 !important;
-        border-radius: 12px !important;
-        background-color: #FFFFFF !important;
-        color: #374151 !important;
-        font-size: 19px !important;
-        font-weight: 600 !important;
-        justify-content: center !important;
-        align-items: center !important;
-        text-align: center !important;
-        transition: all 0.2s ease !important;
-    }
+/* Tab text */
+[data-testid="stTabs"] [data-testid="stTab"] p {
+    font-size: 19px !important;
+    font-weight: 600 !important;
+    color: inherit !important;
+    text-align: center !important;
+    margin: 0 !important;
+}
 
-    /* Tab text */
-    [data-testid="stTabs"] button[role="tab"] p {
-        font-size: 19px !important;
-        font-weight: 600 !important;
-        color: inherit !important;
-        text-align: center !important;
-    }
+/* Selected tab */
+[data-testid="stTabs"] [data-testid="stTab"][aria-selected="true"] {
+    background-color: #FFF5F5 !important;
+    border: 1.5px solid #D83B4F !important;
+    color: #D83B4F !important;
+}
 
-    /* Selected tab */
-    [data-testid="stTabs"] button[role="tab"][aria-selected="true"] {
-        background-color: #FFF5F5 !important;
-        border: 1.5px solid #D83B4F !important;
-        color: #D83B4F !important;
-    }
+/* Hover effect */
+[data-testid="stTabs"] [data-testid="stTab"]:hover {
+    background-color: #FFF5F5 !important;
+    border-color: #D83B4F !important;
+    color: #D83B4F !important;
+}
 
-    /* Hover effect */
-    [data-testid="stTabs"] button[role="tab"]:hover {
-        background-color: #FFF5F5 !important;
-        border-color: #D83B4F !important;
-        color: #D83B4F !important;
-    }
+/* Hide default underline */
+[data-testid="stTabs"] [data-baseweb="tab-highlight"] {
+    display: none !important;
+}
 
-    /* Hide default underline */
-    [data-testid="stTabs"] [data-baseweb="tab-highlight"] {
-        display: none !important;
-    }
+/* Hide default tab border */
+[data-testid="stTabs"] [data-baseweb="tab-border"] {
+    display: none !important;
+}
 
-    /* Hide default tab border */
-    [data-testid="stTabs"] [data-baseweb="tab-border"] {
-        display: none !important;
-    }
-
-    </style>
-    """, unsafe_allow_html=True)
+</style>
+""", unsafe_allow_html=True)
 
     # Create three tabs
     tab_trends, tab_deviation, tab_relationship = st.tabs([
