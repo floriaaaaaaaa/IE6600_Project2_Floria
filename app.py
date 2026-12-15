@@ -256,7 +256,7 @@ try:
     <style>
 
     /* Tab container */
-    .stTabs [data-baseweb="tab-list"] {
+    [data-testid="stTabs"] [data-baseweb="tab-list"] {
         display: flex;
         width: 100%;
         gap: 14px;
@@ -266,9 +266,9 @@ try:
     }
 
     /* Individual tabs */
-    .stTabs [data-baseweb="tab"] {
+    [data-testid="stTabs"] button[role="tab"] {
         flex: 0 0 auto;
-        min-width: 190px
+        min-width: 190px;
         height: 58px;
         justify-content: center;
         align-items: center;
@@ -283,10 +283,10 @@ try:
     }
 
     /* Selected tab */
-    .stTabs [data-baseweb="tab"][aria-selected="true"] {
-        background-color: #EAF2FF;
-        border: 1.5px solid #3B82F6;
-        color: #2563EB;
+    [data-testid="stTabs"] button[role="tab"][aria-selected="true"] {
+        background-color: #FFF5F5 !important;
+        border: 1.5px solid #D83B4F !important;
+        color: #D83B4F !important;
     }
 
     /* Hide default underline */
@@ -295,21 +295,21 @@ try:
     }
 
     /* Tab hover effect */
-    .stTabs [data-baseweb="tab"]:hover {
-        background-color: #F3F7FC;
-        border-color: #93B4E8;
-        color: #2563EB;
+    [data-testid="stTabs"] button[role="tab"]:hover {
+        background-color: #FFF5F5;
+        border-color: #D83B4F;
+        color: #D83B4F;
     }
 
     /* Center tab text */
-    .stTabs [data-baseweb="tab"] p {
-        font-size: 18px;
+    [data-testid="stTabs"] button[role="tab"] p {
+        font-size: 19px;
         font-weight: 600;
         text-align: center;
     }
 
-    /* Remove default tab border */
-    .stTabs [data-baseweb="tab-border"] {
+    * Hide default underline */
+    [data-testid="stTabs"] [data-baseweb="tab-highlight"] {
         display: none;
     }
 
