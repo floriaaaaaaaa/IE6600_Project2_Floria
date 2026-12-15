@@ -260,22 +260,23 @@ try:
         display: flex;
         width: 100%;
         gap: 14px;
-        justify-content: space-between;
+        justify-content: flex-start;
         border-bottom: none;
         padding: 8px 0;
     }
 
     /* Individual tabs */
     .stTabs [data-baseweb="tab"] {
-        flex: 1;
-        height: 65px;
+        flex: 0 0 auto;
+        min-width: 190px
+        height: 58px;
         justify-content: center;
         align-items: center;
         border: 1px solid #D9E0E8;
         border-radius: 12px;
         background-color: #FFFFFF;
         padding: 12px 18px;
-        font-size: 18px;
+        font-size: 19px;
         font-weight: 600;
         color: #374151;
         transition: all 0.2s ease;
