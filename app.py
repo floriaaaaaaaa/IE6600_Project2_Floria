@@ -324,9 +324,9 @@ try:
 
     # City Color Palette
     CITY_COLORS = {
-            "Boston": "#3B82F6",
-            "Seattle": "#10B981",
-            "Austin": "#F59E0B"
+            "Boston": "#0072B2",
+            "Seattle": "#009E73",
+            "Austin": "#E69F00"
         }
 
     # =====================================
