@@ -246,7 +246,7 @@ try:
     )
 
     st.divider()
-
+    
     # =====================================
     # Weather Analysis Tabs
     # =====================================
@@ -257,29 +257,39 @@ try:
 
     /* Tab container */
     [data-testid="stTabs"] [data-baseweb="tab-list"] {
-        display: flex;
-        width: 100%;
-        gap: 14px;
-        justify-content: flex-start;
-        border-bottom: none;
-        padding: 8px 0;
+        display: flex !important;
+        justify-content: center !important;
+        gap: 14px !important;
+        width: 100% !important;
+        border-bottom: none !important;
+        padding: 8px 0 !important;
     }
 
     /* Individual tabs */
     [data-testid="stTabs"] button[role="tab"] {
-        flex: 0 0 auto;
-        min-width: 190px;
-        height: 58px;
-        justify-content: center;
-        align-items: center;
-        border: 1px solid #D9E0E8;
-        border-radius: 12px;
-        background-color: #FFFFFF;
-        padding: 12px 18px;
-        font-size: 19px;
-        font-weight: 600;
-        color: #374151;
-        transition: all 0.2s ease;
+
+        flex: 1 1 0 !important;
+        min-width: 0 !important;
+        height: 65px !important;
+        padding: 12px 18px !important;
+        border: 1.5px solid #D9E0E8 !important;
+        border-radius: 12px !important;
+        background-color: #FFFFFF !important;
+        color: #374151 !important;
+        font-size: 19px !important;
+        font-weight: 600 !important;
+        justify-content: center !important;
+        align-items: center !important;
+        text-align: center !important;
+        transition: all 0.2s ease !important;
+    }
+
+    /* Tab text */
+    [data-testid="stTabs"] button[role="tab"] p {
+        font-size: 19px !important;
+        font-weight: 600 !important;
+        color: inherit !important;
+        text-align: center !important;
     }
 
     /* Selected tab */
@@ -289,28 +299,21 @@ try:
         color: #D83B4F !important;
     }
 
-    /* Hide default underline */
-    .stTabs [data-baseweb="tab-highlight"] {
-        display: none;
-    }
-
-    /* Tab hover effect */
+    /* Hover effect */
     [data-testid="stTabs"] button[role="tab"]:hover {
-        background-color: #FFF5F5;
-        border-color: #D83B4F;
-        color: #D83B4F;
+        background-color: #FFF5F5 !important;
+        border-color: #D83B4F !important;
+        color: #D83B4F !important;
     }
 
-    /* Center tab text */
-    [data-testid="stTabs"] button[role="tab"] p {
-        font-size: 19px;
-        font-weight: 600;
-        text-align: center;
-    }
-
-    * Hide default underline */
+    /* Hide default underline */
     [data-testid="stTabs"] [data-baseweb="tab-highlight"] {
-        display: none;
+        display: none !important;
+    }
+
+    /* Hide default tab border */
+    [data-testid="stTabs"] [data-baseweb="tab-border"] {
+        display: none !important;
     }
 
     </style>
@@ -322,6 +325,7 @@ try:
         "Weather Deviation",
         "Temperature vs. Humidity"
     ])
+
 
     # City Color Palette
     CITY_COLORS = {
